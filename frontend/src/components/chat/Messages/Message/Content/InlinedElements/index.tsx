@@ -11,6 +11,7 @@ import { InlinedPDFList } from './InlinedPDFList';
 import { InlinedPlotlyList } from './InlinedPlotlyList';
 import { InlinedTextList } from './InlinedTextList';
 import { InlinedVideoList } from './InlinedVideoList';
+import { InlinedVegaLiteList } from './InlinedVegaLiteList';
 
 interface Props {
   elements: IMessageElement[];
@@ -69,6 +70,9 @@ const InlinedElements = ({ elements, className }: Props) => {
       ) : null}
       {elementsByType.plotly?.length ? (
         <InlinedPlotlyList items={elementsByType.plotly} />
+      ) : null}
+      {elementsByType['vega-lite']?.length ? (
+        <InlinedVegaLiteList items={elementsByType['vega-lite']} />
       ) : null}
       {elementsByType.dataframe?.length ? (
         <InlinedDataframeList items={elementsByType.dataframe} />

@@ -9,6 +9,7 @@ import { PDFElement } from './PDF';
 import { PlotlyElement } from './Plotly';
 import { TextElement } from './Text';
 import { VideoElement } from './Video';
+import { VegaLiteElement } from './VegaLite'
 
 interface ElementProps {
   element?: IMessageElement;
@@ -20,6 +21,8 @@ const Element = ({ element }: ElementProps): JSX.Element | null => {
       return <FileElement element={element} />;
     case 'image':
       return <ImageElement element={element} />;
+    case 'vega-lite':
+      return <VegaLiteElement element={element} />;
     case 'text':
       return <TextElement element={element} />;
     case 'pdf':
